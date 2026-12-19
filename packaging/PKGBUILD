@@ -1,0 +1,37 @@
+pkgname=rocky
+pkgver=0.5.1
+pkgrel=1
+pkgdesc='Wayland-first terminal emulator with tabs, splits and Kitty graphics'
+arch=('x86_64')
+url=''
+license=('unknown')
+depends=('gcc-libs' 'glibc' 'wayland' 'libxkbcommon' 'libx11' 'libxcb' 'fontconfig' 'ttf-dejavu')
+makedepends=('cargo' 'rust')
+optdepends=('wl-clipboard: Wayland clipboard integration'
+            'xdg-utils: open links with Ctrl+click'
+            'noto-fonts-cjk: CJK glyph fallback'
+            'noto-fonts-emoji: colour emoji'
+            'libnotify: desktop notifications (notify-send)')
+source=("rocky-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "${srcdir}"
+  cargo build --release --locked
+}
+
+package() {
+  cd "${srcdir}"
+  install -Dm755 target/release/rocky "${pkgdir}/usr/bin/rocky"
+  install -Dm644 data/rocky.desktop \
+    "${pkgdir}/usr/share/applications/rocky.desktop"
+  install -Dm644 data/icons/hicolor/scalable/apps/rocky.svg \
+    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/rocky.svg"
+  install -Dm644 README.md "${pkgdir}/usr/share/doc/rocky/README.md"
+  install -Dm644 docs/typography.md "${pkgdir}/usr/share/doc/rocky/typography.md"
+  install -Dm644 data/rocky.example.toml "${pkgdir}/usr/share/doc/rocky/rocky.example.toml"
+  for script in rocky.bash rocky.zsh rocky.fish; do
+    install -Dm644 "data/shell-integration/${script}" \
+      "${pkgdir}/usr/share/rocky/shell-integration/${script}"
+  done
+}

@@ -1,0 +1,40 @@
+[package]
+name = "rocky"
+version = "0.5.1"
+edition = "2024"
+
+[dependencies]
+alacritty_terminal = "0.26.0"
+anyhow = "1.0.105"
+arboard = "3.7.0"
+base64 = "0.22.1"
+flate2 = "1.1"
+fontdue = "0.9.5"
+libc = "0.2"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
+polling = "3.11.0"
+serde = { version = "1.0.229", features = ["derive"] }
+softbuffer = "0.4.8"
+toml = "0.9.12"
+toml_edit = "0.25"
+# Already in the dependency tree (fontdue and alacritty_terminal use them);
+# declared directly to read colour emoji bitmaps (CBDT/sbix) and to measure
+# character widths exactly as the VT engine does.
+ttf-parser = { version = "0.25.1", default-features = false }
+unicode-width = "0.2.3"
+# Text shaping (HarfBuzz algorithm in Rust; reuses ttf-parser): colour emoji
+# sequences (ZWJ, skin tones, flags, keycaps, VS16) and optional ligatures.
+rustybuzz = "0.20.1"
+# Already in the dependency tree (winit uses it); declared directly for
+# grapheme cluster boundaries (UAX #29) in mode 2027.
+unicode-segmentation = "1.13.3"
+# Unicode Bidirectional Algorithm (UAX #9) for drawing Hebrew and Arabic
+# rows in visual order; no dependencies of its own. Mirrored brackets come
+# from unicode-bidi-mirroring, already in the tree through rustybuzz.
+unicode-bidi = "0.3.18"
+unicode-bidi-mirroring = "0.4.0"
+winit = "0.30.13"
+
+[[example]]
+name = "clipboard_test"
+path = "clipboard_test.rs"

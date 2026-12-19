@@ -1,0 +1,16 @@
+[Desktop Entry]
+Name=Rocky Terminal
+Comment=Wayland-first terminal emulator
+Exec=rocky
+Icon=rocky
+Terminal=false
+Type=Application
+Categories=System;TerminalEmulator;
+Keywords=shell;prompt;command;commandline;cmd;terminal;console;
+StartupNotify=true
+StartupWMClass=rocky
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=rocky

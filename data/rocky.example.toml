@@ -1,0 +1,110 @@
+active_profile = "default"
+
+[profiles.default]
+font = "/usr/share/fonts/TTF/DejaVuSansMono.ttf"
+font_size = 14.0
+theme = "rocky-dark"
+window_width = 1100
+window_height = 700
+window_title = "Rocky Terminal"
+scrollback_lines = 10000
+shell = "/usr/bin/fish"
+shell_args = ["--login"]
+working_directory = "/home/USER"
+
+[profiles.default.cursor]
+style = "terminal"
+blink = true
+interval_ms = 530
+hide_when_unfocused = true
+
+[profiles.default.background]
+image = "/home/user/Pictures/terminal-background.webp"
+enabled = true          # false hides the image and keeps the path
+fit = "cover"           # cover, contain, stretch, center, tile
+opacity = 0.22
+intensity = 0.55
+readable_text = true    # keep 4.5:1 contrast between text and image
+
+[profiles.default.typography]
+font_weight = "normal"
+bold_font = "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf"
+# italic_font = "DejaVu Sans Mono:oblique"   # names or paths; found automatically if unset
+# bold_italic_font = "..."
+horizontal_spacing = 0.0
+vertical_spacing = 0.0
+alignment = "top"
+antialiasing = true
+fallback_fonts = ["Noto Sans Mono CJK SC", "Symbols Nerd Font Mono"]
+automatic_fallback = true     # ask fontconfig for any other missing glyph
+builtin_box_drawing = true    # draw box/block/braille/powerline glyphs procedurally
+ligatures = false             # font ligatures (Fira Code, JetBrains Mono...); cursor cell excluded
+bidi = true                   # Hebrew/Arabic rows drawn right to left (primary screen only)
+
+# Every action can be rebound; "None" disables one, commas give alternatives.
+# Run `rocky --help` or open Preferences > Shortcuts for the full list.
+[profiles.default.keybindings]
+copy = "Ctrl+Shift+C"
+paste = "Ctrl+Shift+V"
+split_horizontal = "Ctrl+Shift+O"
+split_vertical = "Ctrl+Shift+E"
+focus_next_pane = "Ctrl+Alt+N"
+close_pane = "Ctrl+Shift+W"
+next_tab = "Ctrl+Tab, Ctrl+PageDown"
+open_preferences = "Ctrl+Comma"
+command_palette = "Ctrl+Shift+P"     # every action, searchable
+rename_tab = "Ctrl+Shift+R"
+jump_to_previous_prompt = "Alt+Shift+Up"   # needs shell integration
+jump_to_next_prompt = "Alt+Shift+Down"
+copy_last_output = "Ctrl+Shift+G"
+
+[profiles.default.behavior]
+mouse_reporting = true
+wheel_scrollback = true
+wheel_scroll_lines = 3
+select_on_drag = true
+copy_on_select = false
+bracketed_paste = true
+term = "xterm-256color"
+kitty_keyboard = true
+close_on_exit = true
+confirm_close_running = true
+inherit_working_directory = true
+bold_is_bright = false
+osc52_read = false            # let programs read the clipboard via OSC 52
+always_show_tabs = true
+padding = 2
+divider_width = 2
+unfocused_dim = 0.15
+visual_bell = true
+max_fps = 120
+shell_integration = true      # load prompt marks into zsh automatically
+desktop_notifications = true  # OSC 9/777 and finished commands, via notify-send
+notify_command_seconds = 10   # notify when a hidden command ran this long (0 = never)
+right_click = "menu"          # menu, paste or none
+restore_session = false       # reopen tabs, splits and directories on start
+
+[profiles.default.behavior.env]
+EDITOR = "nvim"
+
+[profiles.development]
+font = "/usr/share/fonts/TTF/DejaVuSansMono.ttf"
+font_size = 13.0
+theme = "nord"
+window_width = 1280
+window_height = 800
+window_title = "Rocky - Development"
+scrollback_lines = 20000
+
+[themes.my-night]
+foreground = "#d8dee9"
+background = "#101820"
+cursor = "#7dcfff"
+selection = "#283b52"
+selection_text = "#ffffff"
+palette = [
+  "#151a22", "#f7768e", "#9ece6a", "#e0af68",
+  "#7aa2f7", "#bb9af7", "#7dcfff", "#a9b1d6",
+  "#414868", "#f7768e", "#9ece6a", "#e0af68",
+  "#7aa2f7", "#bb9af7", "#7dcfff", "#c0caf5",
+]
